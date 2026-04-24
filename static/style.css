@@ -1,0 +1,569 @@
+/* 
+ * Optional: Makes the sample page fill the window. 
+ */
+html{
+    overflow-y: scroll;
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    color: rgb(104, 104, 104);
+    display: flex;          /* Enables Flexbox */
+    justify-content: center; /* Centers horizontally */
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: 400px;
+    padding: 20px;
+    margin: 5px;
+    border: 2px solid #adacac;
+    border-radius: 5px;
+}
+
+
+
+input {
+    width: 100%;
+    margin-top: 0;
+    padding: 0.5em;
+    border: 0;
+    border-bottom: 2px solid gray;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    box-sizing: border-box;
+}
+
+input[type='reset'] {
+    width: auto;
+    height: auto;
+    border-bottom: 0;
+    background-color: transparent;
+    color: rgb(104, 104, 104);
+    font-size: 14px;
+    margin: 20px 20px 0 0;
+    cursor: pointer;
+}
+
+input:focus {
+    outline: none;
+    border-bottom: 2px solid #6D2537;
+}
+
+select {
+    width: 100%;
+    margin-top: 0;
+    padding: 0.5em;
+    border: 0;
+    border-bottom: 2px solid gray; /* Matches your input border */
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    color: rgb(104, 104, 104);
+    background-color: transparent;
+    cursor: pointer;
+    appearance: none; /* Removes default browser arrow for a cleaner look */
+    -webkit-appearance: none;
+    box-sizing: border-box;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    margin-top: 20px; /* Space from the field above */
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px; /* Space between the box and the text */
+}
+
+.checkbox-item input[type="checkbox"] {
+    /* Removing the bottom border inherited from your general input style */
+    border-bottom: none; 
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #6D2537;
+}
+
+.checkbox-item .form-label {
+    width: auto;
+    padding: 0.5em 0 0.5em 0.5em;
+    margin: 0;
+    font-size: 18px;
+}
+
+select {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='gray' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 0.5em) center;
+    background-size: 1em;
+}
+
+/* Focus state using your pin color #6D2537 */
+select:focus {
+    outline: none;
+    border-bottom: 2px solid #6D2537;
+}
+
+/* Style the placeholder option */
+select:invalid, select option[value=""] {
+    color: #adacac;
+}
+
+.form-subheader{
+    width: 100%;
+    margin-block-end: 0;
+    font-weight: 500;
+    margin-top: 60px;
+    text-align: center;
+    text-decoration: underline;
+}
+
+.title {
+    width: 100%;
+    margin-block-end: 0;
+    font-weight: 500;
+    margin: 0;
+}
+
+.note {
+    width: 100%;
+    margin-block-start: 0;
+    font-size: 12px;
+}
+
+.form-label {
+    width: 100%;
+    padding: 0.5em;
+}
+
+.full-field {
+    flex: 400px;
+    margin: 15px 15px 0 0;
+}
+
+.address-row {
+    display: flex;
+    width: 100%;
+    gap: 1.5em; /* Add space between the two fields */
+    padding-right: 15px;
+}
+
+.slim-field-left {
+    flex: 1;
+    margin: 15px 0;
+}
+
+.slim-field-right {
+    flex: 1;
+    margin: 15px 0;
+    min-width: 0;
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 5px;
+    padding: 0.5em;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    color: rgb(104, 104, 104);
+    
+    /* Matching your style */
+    border: 0;
+    border-bottom: 2px solid gray;
+    background-color: rgba(0, 0, 0, 0.02); /* Very subtle tint so the box is visible */
+    
+    resize: vertical; /* Allows user to stretch it down, but not sideways */
+    min-height: 80px;
+}
+
+textarea:focus {
+    outline: none;
+    border-bottom: 2px solid #6D2537; /* Your burgundy color */
+    background-color: rgba(109, 37, 55, 0.05); /* Subtle burgundy tint on focus */
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between; /* Pushes text block left, logo right */
+    align-items: flex-start;       /* Aligns items to the top of the row */
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.header-block {
+    display:flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: center;
+}
+
+.header-logo {
+    height: 64px;  /* Adjust size as needed */
+    width: auto;
+    display: block;
+}
+
+.header-row .title {
+    font-size: 24px;                
+    font-weight: bold;
+    color: #231f20;               
+    margin: 0;                      
+}
+.header-row .note {
+    font-size: 14px;                
+    color: #666;                   
+    margin: 2px 0 0 0;              
+}
+
+.add-client-label {
+    font-size: 0.75em;
+    font-style: italic;
+    margin: 0;
+    white-space: nowrap;
+    margin-right: 0.5em;
+    cursor: pointer;
+}
+
+.field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-client-modal {
+    width: 500px;
+    padding: 20px;
+    border: 2px solid #adacac;
+    border-radius: 5px; 
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    height: 26px;
+}
+
+.close-add-client-modal{
+    width: auto;
+    margin: 0;
+    background-color: #ffffff;
+
+    /* Typography */
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+
+    color: rgb(104, 104, 104);
+    border: 1px solid rgb(128, 128, 128);
+    border-radius: 4px;
+
+    /* Interaction */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.close-add-client-modal:hover {
+    background-color: #9a9a9a;
+}
+
+.post-request-add-client-button{
+    width: auto;
+    margin: 0;
+
+    /* Typography */
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    
+    /* Colors & Border */
+    background-color: #6D2537; /* Your burgundy theme color */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    
+    /* Interaction */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect to make it feel interactive */
+.post-request-add-client-button:hover {
+    background-color: #8a2f46; /* A slightly lighter burgundy */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Active/Click effect */
+.post-request-add-client-button:active {
+    transform: translateY(2px); /* Slight "push down" feel */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+/*
+
+==================== Custom Address Search CSS ====================
+
+*/
+
+#form-client-address-search {
+
+    /* 1. Kill the background and border radius to match your line style */
+    --calcite-color-border-1: transparent;
+    --calcite-color-border-input: transparent;
+    --calcite-corner-radius-round: 0;
+
+    --calcite-font-family: 'Roboto', sans-serif;
+    --calcite-font-size-0: 64px;
+    --calcite-color-text-3: rgb(128, 128, 128);
+
+    border-bottom: 2px solid gray;
+    transition: border-bottom 0.3s ease;
+    width: 100%;
+    display: block;
+}
+
+
+
+/*
+
+ ==================== Form Submit / Clear Buttons ====================
+
+*/
+
+ .form-submit-button {
+    /* Layout & Alignment */
+    display: block;
+    width: 76%;
+    margin: 25px auto 0;
+    padding: 12px;
+    
+    /* Typography */
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    
+    /* Colors & Border */
+    background-color: #6D2537; /* Your burgundy theme color */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    
+    /* Interaction */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect to make it feel interactive */
+.form-submit-button:hover {
+    background-color: #8a2f46; /* A slightly lighter burgundy */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Active/Click effect */
+.form-submit-button:active {
+    transform: translateY(2px); /* Slight "push down" feel */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading/Disabled state */
+.form-submit-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Choices */
+.choices {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.choices__inner {
+    width: 100%;
+    padding: 0.5em;
+    border: 0;
+    border-bottom: 2px solid gray;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    color: rgb(104, 104, 104);
+    background-color: transparent;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='gray' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: calc(100% - 0.5em) center;
+    background-size: 1em;
+}
+
+.choices.is-open .choices__inner {
+    border-bottom: 2px solid #6D2537;
+}
+
+.choices__input {
+    border: 0;
+    outline: 0;
+}
+
+.choices__input--cloned {
+    border: 0;
+    outline: 0;
+}
+
+/* Disable the search clear button - webkit (chrome, safari, edge) */
+.choices__input--cloned::-webkit-search-cancel-button {
+    display: none;
+}
+
+/* Disable the search clear button - mozilla (Firefox) */
+.choices__input--cloned::-moz-search-cancel-button {
+    display: none;
+}
+
+.choices__input:focus{
+    border: 1px rgb(104, 104, 104);
+    outline: 0;
+}
+
+.choices__list {
+}
+
+.choices__list--multiple {
+
+}
+
+.choices__list--single {
+    padding: 0;
+}
+
+.choices__list--dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background-color: white;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    color: rgb(104, 104, 104);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.choices__list--dropdown.is-active {
+    display: block;
+    border: 1px solid #adacac;
+}
+
+.choices__item {
+
+}
+
+.choices__item--selectable {
+
+}
+
+/* Hover state on items */
+.choices__item--selectable.is-highlighted {
+    background-color: rgb(104, 104, 104);
+    color: white;
+}
+
+.choices__item--disabled {
+
+}
+
+.choices__item--choice {
+    padding: 0.5em;
+    cursor: pointer;
+}
+
+.choices__description {
+
+}
+
+.choices__placeholder {
+    color: rgb(104, 104, 104);
+    opacity: 1;
+}
+
+.choices__group {
+
+}
+
+.choices__heading {
+
+}
+
+.choices__button {
+    display: none;
+}
+
+.is-active {
+
+}
+
+.is-focused {
+
+}
+
+.is-open {
+
+}
+
+.is-disabled {
+
+}
+
+.is-highlighted {
+
+}
+
+.is-selected {
+
+}
+
+.is-flipped {
+
+}
+
+.is-loading {
+
+}
+
+.is-invalid {
+
+}
+
+.choices__notice {
+
+}
+
+.add-choice {
+
+}
+
+.has-no-results {
+
+}
+
+.has-no-choices {
+
+}

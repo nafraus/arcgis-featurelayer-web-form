@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+    <!-- Google Address auto-complete-->
+    <head>
+        <title>ArcGIS FeatureServer Form</title>
+
+        <script src="./static/choices.min.js"></script>
+
+        <link
+            href="https://fonts.googleapis.com/css?family=Roboto:400,500"
+            rel="stylesheet" />
+
+        <link rel="stylesheet" type="text/css" href="./static/style.css" />
+        <script type="module" src="./static/index.js"></script>
+
+        <script type="module" src="./static/arcgis-map-script.js"></script>
+
+        <script src="https://js.arcgis.com/4.34/"></script>
+        <script type="module" src="https://js.arcgis.com/4.34/map-components/"></script>
+        <script type="module" src="https://js.arcgis.com/calcite-components/3.3.3/calcite.esm.js"></script>
+        <script>(g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
+        ({key: "AIzaSyA6myHzS10YXdcazAFalmXvDkrYCp5cLc8", v: "weekly"});</script>
+    </head>
+    <body>
+        <!-- Note: The address components in this sample are based on North American address format.
+     You might need to adjust them for the locations relevant to your app. For more information, see
+     https://developers.google.com/maps/documentation/javascript/examples/places-autocomplete-addressform
+    -->
+     
+        <dialog id="add-client-modal" class="add-client-modal">
+            <span id="close-add-client-modal-x" style="position: absolute; top: 0px; right: 5px; cursor: pointer; font-size: 1.0em;">✕</span>
+            <label class="full-field">
+                    <span class="form-label"
+                        >Add New Client:</span
+                    >
+                    <input id="new-client-text-field" name="new-client-text-field" />
+                </label>
+                <label class="checkbox-item">
+                        <input type="checkbox" id="private-job" name="private-job" style="width: 16px; height: 16px;">
+                        <span class="form-label" style="font-size: 0.75em;">I have verified the above information is correct and that this verification is important to the company's QA/QC process</span>
+                </label>
+            <div class="modal-buttons">
+                <button id="close-add-client-modal" class="close-add-client-modal">Cancel</button>
+                <button id="post-request-add-client-button" class="post-request-add-client-button">Add</button>
+            </div>
+        </dialog>
+
+        <form id="job-form">
+            <div class="header-row">
+                <div class="header-block">
+                    <p class="title">ArcGIS FeatureServer Form</p>
+                    <p class="note"><em>* = required field</em></p>
+                </div>
+                <img src="static/company-logo.svg" class="header-logo">
+            </div>
+            
+
+            <label class="full-field">
+                <span class="form-label"
+                    >Job Number:*</span
+                >
+                <input id="job-number" name="job-number" />
+            </label>
+
+            <label class="full-field">
+                <span class="form-label"
+                    >Date:* (mm/dd/yy)</span
+                >
+                <input id="date" name="date" />
+            </label>
+
+            <label class="full-field">
+                <span class="form-label">Proposal Number</span>
+                <input id="proposal-number" name="proposal-number" />
+            </label>
+
+            <label class="full-field">
+                <span class="form-label">P.O. NO.:</span>
+                <input id="po-no" name="po-no" />
+            </label>
+            <div class="address-row">
+                <label class="slim-field-left">
+                    <span class="form-label">Project Manager:*</span>
+                    <select id="project-manager" name="project-manager" class="custom-dropdown">
+                        <option value="" selected>Select...</option>
+                    </select>
+                </label>
+                <label class="slim-field-right">
+                    <span class="form-label">Project Manager 2:</span>
+                    <select id="project-manager-2" name="project-manager-2" class="custom-dropdown">
+                        <option value="" selected>None</option>
+                    </select>
+                </label>
+            </div>
+            <div class="address-row">
+                <div class="slim-field-left checkbox-container">
+                    <label class="checkbox-item">
+                        <span class="form-label">Private</span>
+                        <input type="checkbox" id="private-job" name="private-job">
+                    </label>
+                </div>
+                <div class="slim-field-right checkbox-container">
+                    <label class="checkbox-item">
+                        <span class="form-label">Government</span>
+                        <input type="checkbox" id="government-job" name="government-job">
+                    </label>
+                </div>
+            </div>
+            
+            <p class="form-subheader">Job information</p>
+            <label class="full-field">
+                <span class="form-label">Job Site Name</span>
+                <input id="job-site-name" name="job-site-name" />
+            </label>
+            <label class="full-field">
+                <span class="form-label">Enter Site Address & Select Point:</span>
+                <div style="height: 600px; width: 100%; position: relative;">
+                    <arcgis-map basemap="arcgis/topographic" center="-83.29,42.63" zoom="12">
+                        <arcgis-zoom slot="top-left"></arcgis-zoom>
+                        <arcgis-search slot="top-right" result-graphic-enabled="false" popup-enabled="false" id="map-address-search">
+                        </arcgis-search>
+                    </arcgis-map>
+                </div>
+            </label>
+            
+            <div class="address-row">
+                <label class="slim-field-left">
+                    <span class="form-label">Lat:*</span>
+                    <input id="lat" name="lat"  readonly/>
+                </label>
+                <label class="slim-field-right">
+                    <span class="form-label">Long:*</span>
+                    <input id="long" name="long"  readonly/>
+                </label>
+            </div>
+
+            <label class="full-field">
+                <span class="form-label">Street address*</span>
+                <input id="address1" name="address1" />
+            </label>
+            <label class="full-field">
+                <span class="form-label"
+                    >Apartment, unit, suite, or floor #</span
+                >
+                <input id="address2" name="address2" />
+            </label>
+            <label class="full-field">
+                <span class="form-label">City*</span>
+                <input id="city" name="city"  />
+            </label>
+            <div class="address-row">
+                <label class="slim-field-left">
+                    <span class="form-label">State/Province*</span>
+                    <select id="state" name="state" class="custom-dropdown">
+                        <option value="" selected>Select...</option>
+                    </select>
+                </label>
+                <label class="slim-field-right">
+                    <span class="form-label">Postal code*</span>
+                    <input id="postcode" name="postcode"  />
+                </label>
+            </div>
+            <label class="full-field">
+                <span class="form-label">County*</span>
+                <input id="county" name="county"  />
+            </label>
+            <label class="full-field">
+                <span class="form-label">Country/Region*</span>
+                <input id="country" name="country"  />
+            </label>
+            
+            <div class="address-row">
+                <label class="slim-field-left">
+                    <span class="form-label">QSEC:*</span>
+                    <select id="qsec" name="qsec" class="custom-dropdown">
+                        <option value="" selected>Select...</option>
+                    </select>
+                </label>
+                <label class="slim-field-right">
+                    <span class="form-label">Sec:*</span>
+                    <select id="section" name="section" class="custom-dropdown">
+                        <option value="" selected>Select...</option>
+                    </select>
+                </label>
+            </div>
+            <div class="address-row">
+                <label class="slim-field-left">
+                    <span class="form-label">Town:*</span>
+                    <select id="town" name="town" class="custom-dropdown">
+                        <option value="" selected>Select...</option>
+                    </select>
+                </label>
+                <label class="slim-field-right">
+                    <span class="form-label">Range:*</span>
+                    <select id="range" name="range" class="custom-dropdown">
+                        <option value="" selected>Select...</option>
+                    </select>
+                </label>
+            </div>
+
+            <label class="full-field">
+                <span class="form-label">PC:</span>
+                <input id="pc" name="pc" />
+            </label>
+
+            <label class="full-field">
+                <span class="form-label">Tax ID:</span>
+                <input id="tax-id" name="tax-id" />
+            </label>
+
+            <label class="full-field">
+                <span class="form-label">Sub/Condo</span>
+                <input id="sub-condo" name="sub-condo" />
+            </label>
+
+            <label class="full-field">
+                <span class="form-label">Lots/Unit</span>
+                <input id="lots-unit" name="lots-unit" />
+            </label>
+
+            <p class="form-subheader">Client Information</p>
+            
+            <div  class="full-field">
+                <div class="field-header">
+                    <span class="form-label">Client Name:*</span>
+                    <p class="add-client-label" id="add-client-label">Add Client?</p>
+                </div>
+                <select id="client-name" name="client-name" data-placeholder="Loading...">
+                    <option value="" disabled selected>Loading...</option>
+                </select>
+            </div >
+
+
+            <label class="full-field">
+                <span class="form-label">Contact:*</span>
+                <input id="client-contact" name="client-contact" />
+            </label>
+            <div class="full-field">
+                <span class="form-label">Address Search & Autofill:</span>
+                <arcgis-search id="form-client-address-search"></arcgis-search>
+            </div>
+
+            <label class="full-field">
+                <span class="form-label">Address:*</span>
+                <input id="client-address" name="client-address" />
+            </label>
+
+            <label class="full-field">
+                <span class="form-label">City:*</span>
+                <input id="client-city" name="client-city" />
+            </label>
+
+            <div class="address-row">
+                <label class="slim-field-left">
+                    <span class="form-label">State:*</span>
+                    <input id="client-state" name="client-state"  />
+                </label>
+                <label class="slim-field-right">
+                    <span class="form-label">Zip:*</span>
+                    <input id="client-zip" name="client-zip"  />
+                </label>
+            </div>
+
+            <label class="full-field">
+                <span class="form-label">Phone NO.:</span>
+                <input id="client-phone" name="client-phone"/>
+            </label>
+
+            <label class="full-field">
+                <span class="form-label">Cell NO.:</span>
+                <input id="client-cell" name="client-cell" />
+            </label>
+
+            <label class="full-field">
+                <span class="form-label">Email:</span>
+                <input id="client-email" name="client-email" />
+            </label>
+
+
+            <p class="form-subheader">Project Type</p>
+            <label class="full-field">
+                <span class="form-label">Select Project Type:*</span>
+                <select id="project-type" name="project-type" class="custom-dropdown">
+                    <option value="" disabled selected>Select...</option>
+                </select>
+            </label>
+
+            <label class="full-field" id="specify-container" style="display: none;">
+                <span class="form-label">Other(Specify):*</span>
+                <input id="project-type-specify" name="project-type-specify"/>
+            </label>
+
+            <button type="button" class="form-submit-button" id="form-submit-button">Submit</button>
+            <input type="reset" value="Clear form" />
+        </form>
+    </body>
+
+</html>
